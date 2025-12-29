@@ -1,8 +1,17 @@
 import Link from "next/link";
 import { defineQuery } from "next-sanity";
-import WorldMapDemo from "@/components/world-map-demo";
+import dynamic from "next/dynamic";
 import { sanityFetch } from "@/sanity/lib/live";
 import { ContactForm } from "./ContactForm";
+
+const WorldMapDemo = dynamic(() => import("@/components/world-map-demo"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-[200px] sm:h-[400px] bg-muted/10 animate-pulse rounded-lg flex items-center justify-center text-muted-foreground">
+      Loading world map...
+    </div>
+  ),
+});
 
 const PROFILE_QUERY = defineQuery(`*[_id == "singleton-profile"][0]{
   email,
