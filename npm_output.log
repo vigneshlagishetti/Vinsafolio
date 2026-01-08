@@ -1,0 +1,18 @@
+
+> next-gen-portfolio-sanity-nextjs-clerk@0.1.0 dev /app
+> next dev --turbopack
+
+   ▲ Next.js 16.0.10 (Turbopack)
+   - Local:         http://localhost:3000
+   - Network:       http://192.168.0.2:3000
+
+ ✓ Starting...
+ ✓ Ready in 4.3s
+ ⨯ Error: Publishable key not valid.
+    at ignore-listed frames
+ GET / 404 in 3.0s (compile: -253159µs, proxy.ts: 3.0s, render: 263ms)
+ ○ Compiling /_not-found/page ...
+ ⨯ Error: @clerk/clerk-react: The publishableKey passed to Clerk is invalid. You can get your Publishable key at https://dashboard.clerk.com/last-active?path=api-keys. (key=pk_test_mock)
+    at ignore-listed frames {
+  digest: '1209930831'
+}
