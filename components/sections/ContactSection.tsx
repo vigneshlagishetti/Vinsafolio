@@ -1,8 +1,13 @@
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { defineQuery } from "next-sanity";
-import WorldMapDemo from "@/components/world-map-demo";
+import { Skeleton } from "@/components/ui/skeleton";
 import { sanityFetch } from "@/sanity/lib/live";
 import { ContactForm } from "./ContactForm";
+
+const WorldMapDemo = dynamic(() => import("@/components/world-map-demo"), {
+  loading: () => <Skeleton className="w-full aspect-[2/1] rounded-lg" />,
+});
 
 const PROFILE_QUERY = defineQuery(`*[_id == "singleton-profile"][0]{
   email,
