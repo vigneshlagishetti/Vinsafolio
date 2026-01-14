@@ -459,29 +459,11 @@ _Join thousands of developers who've transformed their careers with PAPAFAM!_
 - Implement A/B testing for different hero sections
 - Add webhook integrations for form submissions
 
-## 📄 License & Commercial Use
-
-This project is provided for **educational and learning purposes only**.
-
-### 🚨 Important Licensing Information:
-
-- **Personal Learning**: You are free to use this code for personal learning, experimentation, and portfolio demonstration
-- **Commercial Use**: Any commercial use, redistribution, or deployment of this code requires **explicit written permission** from Sonny Sangha
-- **No Resale**: You may not sell, redistribute, or claim ownership of this codebase
-- **Attribution Required**: If showcasing this project, proper attribution to Sonny Sangha and the original tutorial must be included
-
-### 📧 For Commercial Licensing:
-
-If you wish to use this code commercially or have licensing questions, please contact us at **team@papareact.com** with details about your intended use case.
-
-**Violation of these terms may result in legal action.**
-
 ---
 
 ## Support
 
-For support, email team@papareact.com
-
-Built with ❤️ for the PAPAFAM
+For support, email lvigneshbunnty789@gmail.com
+Built with ❤️ from Lagishetti Vignesh
 
 ---
