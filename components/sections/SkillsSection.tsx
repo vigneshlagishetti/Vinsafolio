@@ -1,6 +1,20 @@
+import dynamic from "next/dynamic";
 import { defineQuery } from "next-sanity";
 import { sanityFetch } from "@/sanity/lib/live";
-import { SkillsChart } from "./SkillsChart";
+
+const SkillsChart = dynamic(
+  () => import("./SkillsChart").then((mod) => mod.SkillsChart),
+  {
+    loading: () => (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-pulse">
+        <div className="rounded-xl border bg-muted/10 h-[300px]" />
+        <div className="rounded-xl border bg-muted/10 h-[300px]" />
+        <div className="rounded-xl border bg-muted/10 h-[300px]" />
+        <div className="rounded-xl border bg-muted/10 h-[300px]" />
+      </div>
+    ),
+  },
+);
 
 const SKILLS_QUERY =
   defineQuery(`*[_type == "skill"] | order(category asc, order asc){
