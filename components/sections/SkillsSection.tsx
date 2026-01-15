@@ -1,6 +1,25 @@
+import dynamic from "next/dynamic";
 import { defineQuery } from "next-sanity";
 import { sanityFetch } from "@/sanity/lib/live";
-import { SkillsChart } from "./SkillsChart";
+
+// Lazy load SkillsChart component
+const SkillsChart = dynamic(
+  () => import("./SkillsChart").then((mod) => mod.SkillsChart),
+  {
+    loading: () => (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* 4 skeleton items to mimic the likely content */}
+        {[...Array(4)].map((_, i) => (
+          <div
+            // biome-ignore lint/suspicious/noArrayIndexKey: Skeleton requires simple key
+            key={i}
+            className="rounded-xl border bg-card h-[300px] animate-pulse bg-muted/10"
+          />
+        ))}
+      </div>
+    ),
+  },
+);
 
 const SKILLS_QUERY =
   defineQuery(`*[_type == "skill"] | order(category asc, order asc){
