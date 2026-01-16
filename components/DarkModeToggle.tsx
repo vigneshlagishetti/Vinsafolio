@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+import React from "react";
 
 import {
   DropdownMenu,
@@ -15,7 +15,7 @@ export function ModeToggle() {
   const { setTheme } = useTheme();
   // Ensure consistent IDs between SSR/CSR and avoid hydration mismatches
   const triggerId = React.useId();
-  const [mounted, setMounted] = React.useState(false);
+  const [_mounted, setMounted] = React.useState(false);
   React.useEffect(() => setMounted(true), []);
 
   return (

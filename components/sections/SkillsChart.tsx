@@ -17,7 +17,7 @@ interface Skill {
   color: string | null;
 }
 
-interface SkillsChartProps {
+export interface SkillsChartProps {
   skills: Skill[];
 }
 
