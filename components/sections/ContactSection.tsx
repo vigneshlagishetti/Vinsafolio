@@ -1,8 +1,19 @@
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { defineQuery } from "next-sanity";
-import WorldMapDemo from "@/components/world-map-demo";
 import { sanityFetch } from "@/sanity/lib/live";
 import { ContactForm } from "./ContactForm";
+
+// Lazy load WorldMapDemo to reduce initial bundle size (dotted-map & motion are heavy)
+const WorldMapDemo = dynamic(() => import("@/components/world-map-demo"), {
+  loading: () => (
+    <div className="w-full px-6 pb-12">
+      <div className="container mx-auto max-w-6xl">
+        <div className="w-full aspect-[2/1] bg-muted/10 animate-pulse rounded-xl" />
+      </div>
+    </div>
+  ),
+});
 
 const PROFILE_QUERY = defineQuery(`*[_id == "singleton-profile"][0]{
   email,
