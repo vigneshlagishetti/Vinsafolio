@@ -1,6 +1,37 @@
+import dynamic from "next/dynamic";
 import { defineQuery } from "next-sanity";
+import { Skeleton } from "@/components/ui/skeleton";
 import { sanityFetch } from "@/sanity/lib/live";
-import { SkillsChart } from "./SkillsChart";
+
+const SkillsChart = dynamic(
+  () => import("./SkillsChart").then((mod) => mod.SkillsChart),
+  {
+    loading: () => <SkillsChartSkeleton />,
+  },
+);
+
+function SkillsChartSkeleton() {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {[1, 2, 3, 4].map((i) => (
+        <div
+          key={i}
+          className="group rounded-xl border bg-card overflow-hidden h-[200px] flex flex-col"
+        >
+          <div className="border-b bg-muted/50 px-4 py-3 flex justify-between items-center">
+            <Skeleton className="h-6 w-32" />
+            <Skeleton className="h-5 w-8 rounded-full" />
+          </div>
+          <div className="p-4 flex-1 flex flex-col justify-center gap-3">
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-[90%]" />
+            <Skeleton className="h-4 w-[80%]" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 const SKILLS_QUERY =
   defineQuery(`*[_type == "skill"] | order(category asc, order asc){
