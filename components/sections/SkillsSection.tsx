@@ -1,6 +1,32 @@
+import dynamic from "next/dynamic";
 import { defineQuery } from "next-sanity";
+import { Skeleton } from "@/components/ui/skeleton";
 import { sanityFetch } from "@/sanity/lib/live";
-import { SkillsChart } from "./SkillsChart";
+
+const SkillsChart = dynamic(
+  () => import("./SkillsChart").then((mod) => mod.SkillsChart),
+  {
+    loading: () => (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div
+            // biome-ignore lint/suspicious/noArrayIndexKey: Skeletons are static and order doesn't matter
+            key={i}
+            className="rounded-xl border bg-card overflow-hidden h-[300px] flex flex-col"
+          >
+            <div className="border-b bg-muted/50 px-4 py-3 h-[52px] flex items-center justify-between">
+              <Skeleton className="h-6 w-32" />
+              <Skeleton className="h-5 w-8 rounded-full" />
+            </div>
+            <div className="p-4 flex-1">
+              <Skeleton className="h-full w-full" />
+            </div>
+          </div>
+        ))}
+      </div>
+    ),
+  },
+);
 
 const SKILLS_QUERY =
   defineQuery(`*[_type == "skill"] | order(category asc, order asc){
