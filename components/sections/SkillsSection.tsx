@@ -1,6 +1,16 @@
+import dynamic from "next/dynamic";
 import { defineQuery } from "next-sanity";
+import { Skeleton } from "@/components/ui/skeleton";
 import { sanityFetch } from "@/sanity/lib/live";
-import { SkillsChart } from "./SkillsChart";
+
+// Lazy load SkillsChart to reduce initial bundle size
+// Using ssr: true (default) to avoid Turbopack build errors with Server Components
+const SkillsChart = dynamic(
+  () => import("./SkillsChart").then((mod) => mod.SkillsChart),
+  {
+    loading: () => <SkillsChartSkeleton />,
+  },
+);
 
 const SKILLS_QUERY =
   defineQuery(`*[_type == "skill"] | order(category asc, order asc){
@@ -11,6 +21,23 @@ const SKILLS_QUERY =
   yearsOfExperience,
   color
 }`);
+
+function SkillsChartSkeleton() {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {[1, 2, 3, 4].map((i) => (
+        <div key={i} className="rounded-xl border bg-card p-4 space-y-4">
+          <div className="flex justify-between items-center">
+            <Skeleton className="h-6 w-32" />
+            <Skeleton className="h-5 w-8 rounded-full" />
+          </div>
+          {/* Approximate chart height */}
+          <Skeleton className="h-[200px] w-full" />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export async function SkillsSection() {
   const { data: skills } = await sanityFetch({ query: SKILLS_QUERY });
