@@ -1,6 +1,34 @@
+import dynamic from "next/dynamic";
 import { defineQuery } from "next-sanity";
+import { Skeleton } from "@/components/ui/skeleton";
 import { sanityFetch } from "@/sanity/lib/live";
-import { SkillsChart } from "./SkillsChart";
+
+// Lazy load SkillsChart to reduce initial bundle size.
+// It uses heavy charting libraries (Recharts) which are not needed immediately.
+const SkillsChart = dynamic(
+  () => import("./SkillsChart").then((mod) => mod.SkillsChart),
+  {
+    loading: () => (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {[1, 2, 3, 4].map((i) => (
+          <div
+            key={i}
+            className="rounded-xl border bg-card overflow-hidden h-[300px]"
+          >
+            <div className="border-b bg-muted/50 px-4 py-3 h-12" />
+            <div className="p-4 space-y-4">
+              <Skeleton className="h-8 w-full" />
+              <Skeleton className="h-8 w-3/4" />
+              <Skeleton className="h-8 w-1/2" />
+              <Skeleton className="h-8 w-full" />
+              <Skeleton className="h-8 w-5/6" />
+            </div>
+          </div>
+        ))}
+      </div>
+    ),
+  }
+);
 
 const SKILLS_QUERY =
   defineQuery(`*[_type == "skill"] | order(category asc, order asc){
