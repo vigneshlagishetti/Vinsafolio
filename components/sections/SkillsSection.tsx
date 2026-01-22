@@ -1,6 +1,15 @@
+import dynamic from "next/dynamic";
 import { defineQuery } from "next-sanity";
+import { Skeleton } from "@/components/ui/skeleton";
 import { sanityFetch } from "@/sanity/lib/live";
-import { SkillsChart } from "./SkillsChart";
+
+// Lazy load SkillsChart
+const SkillsChart = dynamic(
+  () => import("./SkillsChart").then((mod) => mod.SkillsChart),
+  {
+    loading: () => <SkillsChartSkeleton />,
+  },
+);
 
 const SKILLS_QUERY =
   defineQuery(`*[_type == "skill"] | order(category asc, order asc){
@@ -11,6 +20,32 @@ const SKILLS_QUERY =
   yearsOfExperience,
   color
 }`);
+
+function SkillsChartSkeleton() {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {[1, 2, 3, 4].map((i) => (
+        <div
+          key={i}
+          className="rounded-xl border bg-card overflow-hidden h-[300px]"
+        >
+          <div className="border-b bg-muted/50 px-4 py-3 flex items-center justify-between h-14">
+            <Skeleton className="h-6 w-32" />
+            <Skeleton className="h-5 w-8 rounded-full" />
+          </div>
+          <div className="p-4 space-y-6">
+            {[1, 2, 3, 4, 5].map((j) => (
+              <div key={j} className="flex items-center gap-4">
+                <Skeleton className="h-3 w-16 md:w-20" />
+                <Skeleton className="h-4 flex-1 rounded-r-md" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export async function SkillsSection() {
   const { data: skills } = await sanityFetch({ query: SKILLS_QUERY });
