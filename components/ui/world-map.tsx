@@ -4,7 +4,7 @@ import DottedMap from "dotted-map";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 interface MapProps {
   dots?: Array<{
@@ -23,16 +23,20 @@ export default function WorldMap({
     setMounted(true);
   }, []);
   const svgRef = useRef<SVGSVGElement>(null);
-  const map = new DottedMap({ height: 100, grid: "diagonal" });
 
   const { theme } = useTheme();
 
-  const svgMap = map.getSVG({
-    radius: 0.22,
-    color: theme === "dark" ? "#FFFFFF40" : "#00000040",
-    shape: "circle",
-    backgroundColor: "transparent",
-  });
+  const svgMap = useMemo(() => {
+    // Avoid expensive map generation on server or before mount to improve performance
+    if (!mounted) return "";
+    const map = new DottedMap({ height: 100, grid: "diagonal" });
+    return map.getSVG({
+      radius: 0.22,
+      color: theme === "dark" ? "#FFFFFF40" : "#00000040",
+      shape: "circle",
+      backgroundColor: "transparent",
+    });
+  }, [theme, mounted]);
 
   const projectPoint = (lat: number, lng: number) => {
     const x = (lng + 180) * (800 / 360);
@@ -58,7 +62,10 @@ export default function WorldMap({
   if (!mounted) {
     // Avoid hydration mismatches by waiting until theme is resolved on client
     return (
-      <div className="w-full aspect-[2/1] rounded-lg relative font-sans" aria-hidden />
+      <div
+        className="w-full aspect-[2/1] rounded-lg relative font-sans"
+        aria-hidden
+      />
     );
   }
 
@@ -71,7 +78,6 @@ export default function WorldMap({
         height={495}
         width={1056}
         draggable={false}
-        priority
         suppressHydrationWarning
       />
       <svg
