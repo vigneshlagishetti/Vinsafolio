@@ -1,8 +1,22 @@
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { defineQuery } from "next-sanity";
-import WorldMapDemo from "@/components/world-map-demo";
+import { Skeleton } from "@/components/ui/skeleton";
 import { sanityFetch } from "@/sanity/lib/live";
 import { ContactForm } from "./ContactForm";
+
+// Lazy load WorldMapDemo to reduce initial bundle size
+// DottedMap and Framer Motion are heavy dependencies
+const WorldMapDemo = dynamic(() => import("@/components/world-map-demo"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full px-6 pb-12">
+      <div className="container mx-auto max-w-6xl">
+        <Skeleton className="w-full aspect-[2/1] rounded-lg bg-muted" />
+      </div>
+    </div>
+  ),
+});
 
 const PROFILE_QUERY = defineQuery(`*[_id == "singleton-profile"][0]{
   email,
