@@ -1,6 +1,15 @@
 import { defineQuery } from "next-sanity";
+import dynamic from "next/dynamic";
 import { sanityFetch } from "@/sanity/lib/live";
-import { SkillsChart } from "./SkillsChart";
+import { SkillsChartSkeleton } from "./SkillsChartSkeleton";
+
+// Lazy load SkillsChart to reduce initial bundle size since it relies on heavy recharts library.
+const SkillsChart = dynamic(
+  () => import("./SkillsChart").then((mod) => mod.SkillsChart),
+  {
+    loading: () => <SkillsChartSkeleton />,
+  }
+);
 
 const SKILLS_QUERY =
   defineQuery(`*[_type == "skill"] | order(category asc, order asc){
