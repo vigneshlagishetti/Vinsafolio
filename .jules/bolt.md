@@ -1,0 +1,3 @@
+## 2024-05-23 - Heavy Visual Components in Sections
+**Learning:** The `ContactSection` component imported `WorldMapDemo` (and thus `dotted-map` and `framer-motion`) synchronously. Since `ContactSection` is at the bottom of the page, this unnecessarily increased the initial bundle size and hydration cost.
+**Action:** Always check section components in `components/sections/` for heavy dependencies (charts, maps, 3D) and lazy load them using `next/dynamic` with `ssr: false` if they are below the fold and don't require SEO indexing. Also, ensure internal `Image` components in these lazy-loaded sections do not use `priority`.
