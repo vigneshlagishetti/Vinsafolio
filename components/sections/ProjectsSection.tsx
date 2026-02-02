@@ -43,13 +43,15 @@ export async function ProjectsSection() {
                 {/* Project Image */}
                 {project.coverImage && (
                   <div className="relative aspect-video overflow-hidden bg-muted">
+                    {/* Optimize: sizes for bandwidth savings, higher res source for retina support */}
                     <Image
                       src={urlFor(project.coverImage)
-                        .width(600)
-                        .height(400)
+                        .width(1200)
+                        .height(800)
                         .url()}
                       alt={project.title || "Project image"}
                       fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     {/* Glass overlay that fades on hover */}
