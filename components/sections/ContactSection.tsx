@@ -1,8 +1,16 @@
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { defineQuery } from "next-sanity";
-import WorldMapDemo from "@/components/world-map-demo";
+import { WorldMapSkeleton } from "@/components/ui/world-map-skeleton";
 import { sanityFetch } from "@/sanity/lib/live";
 import { ContactForm } from "./ContactForm";
+
+// Lazy load the WorldMapDemo component to improve initial bundle size and performance.
+// The map uses heavy libraries (dotted-map, framer-motion) and is located at the bottom of the page.
+const WorldMapDemo = dynamic(() => import("@/components/world-map-demo"), {
+  ssr: false,
+  loading: () => <WorldMapSkeleton />,
+});
 
 const PROFILE_QUERY = defineQuery(`*[_id == "singleton-profile"][0]{
   email,
