@@ -1,6 +1,15 @@
+import dynamic from "next/dynamic";
 import { defineQuery } from "next-sanity";
 import { sanityFetch } from "@/sanity/lib/live";
-import { SkillsChart } from "./SkillsChart";
+import { SkillsChartSkeleton } from "./SkillsChartSkeleton";
+
+const SkillsChart = dynamic(
+  () => import("./SkillsChart").then((mod) => mod.SkillsChart),
+  {
+    loading: () => <SkillsChartSkeleton />,
+    ssr: false,
+  },
+);
 
 const SKILLS_QUERY =
   defineQuery(`*[_type == "skill"] | order(category asc, order asc){
@@ -30,6 +39,15 @@ export async function SkillsSection() {
             A comprehensive overview of my technical proficiencies and tools I
             work with daily
           </p>
+        </div>
+
+        {/* SEO: Hidden list of skills since chart is client-side only */}
+        <div className="sr-only">
+          {skills.map((skill, index) => (
+            <div key={skill.name || index}>
+              {skill.name} - {skill.category}
+            </div>
+          ))}
         </div>
 
         <SkillsChart skills={skills} />
