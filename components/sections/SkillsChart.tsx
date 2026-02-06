@@ -8,7 +8,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 
-interface Skill {
+export interface Skill {
   name: string | null;
   category: string | null;
   proficiency: string | null;
@@ -17,7 +17,7 @@ interface Skill {
   color: string | null;
 }
 
-interface SkillsChartProps {
+export interface SkillsChartProps {
   skills: Skill[];
 }
 
