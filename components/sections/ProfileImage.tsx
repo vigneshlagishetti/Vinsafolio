@@ -44,6 +44,10 @@ export function ProfileImage({
         src={imageUrl}
         alt={`${firstName} ${lastName}`}
         fill
+        // Optimized sizes for Hero section layout:
+        // - Mobile: 100vw (1 column)
+        // - Desktop: 50vw (2 columns)
+        sizes="(max-width: 768px) 100vw, 50vw"
         className="object-cover transition-transform duration-300 group-hover:scale-105"
         priority
       />

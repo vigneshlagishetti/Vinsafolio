@@ -50,6 +50,11 @@ export async function ProjectsSection() {
                         .url()}
                       alt={project.title || "Project image"}
                       fill
+                      // Optimized sizes for grid layout:
+                      // - Mobile: 100vw (1 column)
+                      // - Tablet: 50vw (2 columns)
+                      // - Desktop: 33vw (3 columns)
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     {/* Glass overlay that fades on hover */}
